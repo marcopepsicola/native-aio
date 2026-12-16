@@ -5,8 +5,8 @@
 // - ci si entra con Su dalla prima riga di uno schermo, o con Sinistra dal bordo sinistro;
 //   Sinistra/Destra si muovono, Giù o Indietro escono;
 // - sezione in corso: pillola grigia; voce selezionata: pillola bianca, testo scuro.
-// - la barra è sempre visibile in cima agli schermi principali, come Netflix; con il focus
-//   lo sfondo scuro si fa più deciso.
+// - la barra è sempre visibile in cima alla home, come Netflix; sugli altri schermi compare
+//   solo con il focus, per non coprire i loro comandi in alto.
 using System;
 using System.Collections.Generic;
 using Tizen.NUI;
@@ -127,8 +127,9 @@ namespace NativeAIO.Ui
             if (Focused) Leave();
             message = null;
             if (s == null) { View.Hide(); return; }
-            View.Show();
-            View.RaiseToTop();
+            // Sempre visibile sulla home; sugli altri schermi (che hanno i loro comandi in alto)
+            // compare solo quando ha il focus, per non coprirli.
+            if (s == "home") { View.Show(); View.RaiseToTop(); } else View.Hide();
             current = s;
             if (userShown != Session.UserId) { ShowUser(); CheckLive(); }
             else if (liveShown != LiveTv.Shown) Layout();
@@ -221,6 +222,7 @@ namespace NativeAIO.Ui
         {
             Focused = false;
             tip.Hide();
+            if (current != "home") View.Hide();
             Paint();
             Screen o = owner;
             owner = null;

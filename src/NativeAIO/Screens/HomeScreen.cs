@@ -1984,7 +1984,7 @@ namespace NativeAIO.Screens
                 {
                     case "Left": if (!hero.Left()) App.Current.ToSidebar(); return true;
                     case "Right": if (!hero.Right()) Ignored(); return true;
-                    case "Up": Ignored(); return true;
+                    case "Up": App.Current.ToSidebar(); return true; // AIOSFlix: barra in alto
                     case "Down": SetFocus(0, rows[0].Col); return true;
                     case "Return":
                     case "KP_Enter":
@@ -2000,7 +2000,7 @@ namespace NativeAIO.Screens
                 case "Up":
                     if (r > 0) SetFocus(r - 1, rows[r - 1].Col);
                     else if (hero != null && hero.Count > 0 && !follow) FocusHero();
-                    else Ignored();
+                    else App.Current.ToSidebar(); // AIOSFlix: barra in alto
                     return true;
                 case "Down": if (r < rows.Count - 1) SetFocus(r + 1, rows[r + 1].Col); else Ignored(); return true;
                 case "Return":

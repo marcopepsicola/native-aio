@@ -328,7 +328,7 @@ namespace NativeAIO.Core
             {
                 if (heroOff == null)
                 {
-                    bool v = false;
+                    bool v = true; // AIOSFlix: niente banner di default, la home parte dalle righe (come Netflix)
                     try { if (Preference.Contains(HeroOffPref)) v = Preference.Get<bool>(HeroOffPref); } catch (Exception) { }
                     heroOff = v;
                 }

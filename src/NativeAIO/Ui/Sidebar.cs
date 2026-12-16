@@ -5,8 +5,8 @@
 // - ci si entra con Su dalla prima riga di uno schermo, o con Sinistra dal bordo sinistro;
 //   Sinistra/Destra si muovono, Giù o Indietro escono;
 // - sezione in corso: pillola grigia; voce selezionata: pillola bianca, testo scuro.
-// - la barra compare solo mentre ha il focus, sopra lo schermo con una sfumatura scura
-//   (cosi non copre i contenuti quando non serve).
+// - la barra è sempre visibile in cima agli schermi principali, come Netflix; con il focus
+//   lo sfondo scuro si fa più deciso.
 using System;
 using System.Collections.Generic;
 using Tizen.NUI;
@@ -126,8 +126,9 @@ namespace NativeAIO.Ui
             string s = top?.SidebarSection;
             if (Focused) Leave();
             message = null;
-            View.Hide(); // la barra si vede solo quando ha il focus
-            if (s == null) return;
+            if (s == null) { View.Hide(); return; }
+            View.Show();
+            View.RaiseToTop();
             current = s;
             if (userShown != Session.UserId) { ShowUser(); CheckLive(); }
             else if (liveShown != LiveTv.Shown) Layout();
@@ -220,7 +221,6 @@ namespace NativeAIO.Ui
         {
             Focused = false;
             tip.Hide();
-            View.Hide();
             Paint();
             Screen o = owner;
             owner = null;
@@ -274,6 +274,7 @@ namespace NativeAIO.Ui
                 bool on = Focused && i == focus;
                 if (e.Box == null) { if (on) ring.Show(); else ring.Hide(); continue; }
                 e.Box.BackgroundColor = on ? Color.White : e.Section == current ? Theme.Chosen : Color.Transparent;
+                shade.BackgroundColor = new Color(0f, 0f, 0f, Focused ? 0.85f : 0.45f);
                 if (e.Label != null) e.Label.TextColor = on ? new Color(0.04f, 0.04f, 0.04f, 1f) : Color.White;
                 else if (on) { e.Light.Hide(); e.Dark.Show(); }
                 else { e.Dark.Hide(); e.Light.Show(); }

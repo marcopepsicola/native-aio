@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +32,14 @@ jobs:
           name: AIOSFlix-TV-tpk
           path: src/NativeAIO/bin/Release/tizen80/*.tpk
           if-no-files-found: error
+
+      - name: Publish as release (direct .tpk download)
+        if: github.ref == 'refs/heads/aiosflix'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: aiosflix-latest
+          name: AIOSFlix TV (latest build)
+          prerelease: true
+          make_latest: false
+          body: "Ultima versione compilata automaticamente dal ramo aiosflix (commit ${{ github.sha }}). Scarica il file .tpk qui sotto e installalo con Apps2Samsung."
+          files: src/NativeAIO/bin/Release/tizen80/*.tpk

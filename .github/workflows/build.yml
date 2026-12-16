@@ -39,6 +39,15 @@ jobs:
           path: AIOSFlix-TV.tpk
           if-no-files-found: error
 
+      - name: Remove old files from the release
+        if: github.ref == 'refs/heads/aiosflix'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for a in $(gh release view aiosflix-latest --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null); do
+            gh release delete-asset aiosflix-latest "$a" --repo "$GITHUB_REPOSITORY" -y || true
+          done
+
       - name: Publish as release (direct .tpk download)
         if: github.ref == 'refs/heads/aiosflix'
         uses: softprops/action-gh-release@v2

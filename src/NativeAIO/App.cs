@@ -306,7 +306,9 @@ namespace NativeAIO
                 if (!sidebar.OnKey(key)) KeyIgnored();
                 return;
             }
-            if (!nav.OnKey(key) && key == "Left") ToSidebar();
+            if (nav.OnKey(key)) return;
+            if (key == "Left") ToSidebar();
+            else if (key == "Up") sidebar.Enter(); // AIOSFlix: Su dalla prima riga apre la barra in alto
         }
 
         // « Regarder » dans la fenêtre d'un rappel : la chaîne en plein écran. Sur l'écran des

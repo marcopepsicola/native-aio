@@ -23,14 +23,20 @@ jobs:
           chmod +x workload-install.sh
           ./workload-install.sh -d "$DOTNET_ROOT" || sudo ./workload-install.sh -d "$DOTNET_ROOT"
 
+      - name: Set build version (1.3.<run number>)
+        working-directory: src/NativeAIO
+        run: sed -i 's/version="1\.3\.[0-9]*"/version="1.3.${{ github.run_number }}"/' tizen-manifest.xml
+
       - name: Build
         working-directory: src/NativeAIO
-        run: dotnet build -c Release
+        run: |
+          dotnet build -c Release
+          cp bin/Release/tizen80/*.tpk ../../AIOSFlix-TV.tpk
 
       - uses: actions/upload-artifact@v4
         with:
           name: AIOSFlix-TV-tpk
-          path: src/NativeAIO/bin/Release/tizen80/*.tpk
+          path: AIOSFlix-TV.tpk
           if-no-files-found: error
 
       - name: Publish as release (direct .tpk download)
@@ -42,4 +48,4 @@ jobs:
           prerelease: true
           make_latest: false
           body: "Ultima versione compilata automaticamente dal ramo aiosflix (commit ${{ github.sha }}). Scarica il file .tpk qui sotto e installalo con Apps2Samsung."
-          files: src/NativeAIO/bin/Release/tizen80/*.tpk
+          files: AIOSFlix-TV.tpk

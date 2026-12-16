@@ -377,7 +377,7 @@ namespace NativeAIO.Core
 
         // Thème (web : settings.theme.colors) : couleurs « #rrggbb » ; celles du thème Default
         // ne sont pas écrites (absentes), comme le web, pour qu'un changement du défaut s'applique.
-        public const string DefaultAccent = "#6152df", DefaultBackground = "#070707";
+        public const string DefaultAccent = "#e50914", DefaultBackground = "#141414"; // AIOSFlix: rosso e nero Netflix
         public static string AccentColor => Hex("accentColor", DefaultAccent);
         public static string BackgroundColor => Hex("backgroundColor", DefaultBackground);
         // Arrière-plan d'après l'image (web : settings.theme.artBackground), non par défaut.

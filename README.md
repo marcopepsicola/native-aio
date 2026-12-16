@@ -4,6 +4,9 @@
 
 # Native AIO
 
+> **AIOSFlix TV** — fork by marcopepsicola of [Native AIO](https://github.com/thomasrtg/native-aio): Netflix-style look (red and black by default), installs next to the original app (own app id). Built automatically by GitHub Actions (Actions → latest run → artifact `AIOSFlix-TV-tpk`). Made with AI (Claude).
+
+
 **Native AIO is an unofficial [AIOStreams](https://github.com/Viren070/AIOStreams) client for Samsung TVs (Tizen).**
 
 It is a native .NET app, built to feel smooth on the TV remote. It talks to an AIOStreams server the way a Jellyfin app does, and takes its look and behaviour from the AIOStreams web app.

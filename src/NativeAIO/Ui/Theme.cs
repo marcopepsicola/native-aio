@@ -23,6 +23,7 @@ namespace NativeAIO.Ui
         public static readonly (string Key, string Background, string Accent)[] Presets =
         {
             ("default", Prefs.DefaultBackground, Prefs.DefaultAccent),
+            ("original", "#070707", "#6152df"), // il "Default" originale di Native AIO
             ("midnight", "#000000", "#5649bb"),
             ("deep_purple", "#0a050d", "#8659c9"),
             ("desert", "#090e11", "#c08b57"),

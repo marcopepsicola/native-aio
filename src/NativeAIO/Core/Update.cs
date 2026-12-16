@@ -12,8 +12,8 @@ namespace NativeAIO.Core
 {
     static class Update
     {
-        const string Latest = "https://api.github.com/repos/thomasrtg/native-aio/releases/latest";
-        public const string Repo = "github.com/thomasrtg/native-aio";
+        const string Latest = "https://api.github.com/repos/marcopepsicola/native-aio/releases/latest";
+        public const string Repo = "github.com/marcopepsicola/native-aio";
 
         static Task<string> check;
 

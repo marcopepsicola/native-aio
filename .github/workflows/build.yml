@@ -1,0 +1,31 @@
+name: Build AIOSFlix TV
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Tizen .NET workload
+        run: |
+          curl -sSL https://raw.githubusercontent.com/Samsung/Tizen.NET/main/workload/scripts/workload-install.sh -o workload-install.sh
+          chmod +x workload-install.sh
+          ./workload-install.sh -d "$DOTNET_ROOT" || sudo ./workload-install.sh -d "$DOTNET_ROOT"
+
+      - name: Build
+        working-directory: src/NativeAIO
+        run: dotnet build -c Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AIOSFlix-TV-tpk
+          path: src/NativeAIO/bin/Release/tizen80/*.tpk
+          if-no-files-found: error

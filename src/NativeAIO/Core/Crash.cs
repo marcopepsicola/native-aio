@@ -26,7 +26,7 @@ namespace NativeAIO.Core
 {
     static class Crash
     {
-        const string Repo = "https://github.com/thomasrtg/native-aio";
+        const string Repo = "https://github.com/marcopepsicola/native-aio";
         const int MaxActions = 20;
         const int MaxStack = 8;
         const int MaxUrl = 1600; // octets : QR code de version ~28 au plus, lisible sur la TV (à vérifier)
